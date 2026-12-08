@@ -2,6 +2,7 @@
 #include "Room.h"
 #include "Player.h"
 #include "Item.h"
+#include "Door.h"
 
 using namespace std;
 
@@ -11,9 +12,14 @@ int main(){
 
     Player* player = new Player();
 
-    Room room(30,8,player);
-    room.placeItem(new Item('k', "key"), 4, 4);
-    room.draw();
+    Room lobby(9,5,player);
+    Room Gallery(7,5,player);
+
+    Door door(&lobby, 8, 2, &Gallery, 0, 2);
+
+    Room * currentRoom = &lobby;
+
+    currentRoom->draw();
 
     bool isRunning = true;
 
@@ -25,8 +31,8 @@ int main(){
             isRunning = false;
             
         } else {
-            player->move(input, &room);
-            room.draw();
+            player->move(input, &lobby);
+            currentRoom->draw();
             player->printInventory();
         }
     }

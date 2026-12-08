@@ -1,10 +1,11 @@
 #include "Room.h"
 #include "Player.h"
+#include "Door.h"
 #include <iostream>
 
 using namespace std;
 
-    Room::Room(int x, int y, Player * player){
+    Room::Room(int x, int y, Player * player, Door * door){
         this->player = player;
 
         this->width = x;
@@ -37,6 +38,14 @@ using namespace std;
                 map[randY][randX] = 'c';
             }
         }
+
+        // Place key
+        // char selectedTile = map[rand() % y][rand() % x];
+        // while (selectedTile != ' '){
+        //     selectedTile = map[rand() % y][rand() % x];
+            
+        // }
+        
     }
 
     Room::~Room(){
