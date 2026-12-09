@@ -15,6 +15,9 @@ class Player{
     public:
         Player();
         ~Player();
+        bool hasItem(char id);
+        Item getItem(char id);
+        void placeAt(int x, int y);
         bool move(char key, Room * room);
         void printInventory();
         int getX();

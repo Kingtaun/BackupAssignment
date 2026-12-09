@@ -31,7 +31,16 @@ int main(){
             isRunning = false;
             
         } else {
-            player->move(input, &lobby);
+            cout << "\n\n\n\n";
+            if (player->move(input, currentRoom) == false){
+                if (currentRoom->getDoor() != nullptr){
+                    Room* startingRoom = currentRoom;
+                    currentRoom = currentRoom->getDoor()->goThrough(*player, currentRoom, input);
+                    if (startingRoom == currentRoom){
+                        cout << "You can't go that way!" << endl;
+                    }
+                }
+            }
             currentRoom->draw();
             player->printInventory();
         }

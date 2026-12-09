@@ -10,6 +10,9 @@ Door::Door(Room* first, int firstX, int firstY, Room* second, int secondX, int s
     roomB = second;
     xB = secondX;
     yB = secondY;
+
+    roomA->setDoor(this);
+    roomB->setDoor(this);
 }
 
 int Door::getX(const Room* room){
@@ -37,3 +40,64 @@ int Door::getY(const Room* room){
 
     }
 }
+
+    Room* Door::goThrough(Player& player, Room* currentRoom, char dir){
+        if (currentRoom->getDoor() != nullptr){
+            if (!(this->getLock()->isUnlocked()) && !(player.hasItem(this->getLock()->getKeyId()))){
+                cout << "The door is locked. find the key!" << endl;
+
+            } else if (!(this->getLock()->isUnlocked()) && player.hasItem(this->getLock()->getKeyId())){
+                this->getLock()->tryKey(this->getLock()->getKeyId());
+            }
+            if (dir == 'w' && (this->getX(currentRoom) == player.getX() && this->getY(currentRoom) == player.getY() - 1)){
+                cout << "Going through door!" << endl;
+                    if (currentRoom == roomA){
+                        player.placeAt(xB,yB-1);
+                        return roomB;
+                    } else {
+                        player.placeAt(xA,yA-1);
+                        return roomA;
+                    }
+
+                } else if (dir == 'a' && (this->getX(currentRoom) == player.getX()-1 && this->getY(currentRoom) == player.getY())){
+                    cout << "Going through door!" << endl;
+                    if (currentRoom == roomA){
+                        player.placeAt(xB-1,yB);
+                        return roomB;
+                    } else {
+                        player.placeAt(xA-1,yA);
+                        return roomA;
+                    }
+
+                } else if (dir == 's' && (this->getX(currentRoom) == player.getX() && this->getY(currentRoom) == player.getY() + 1)){
+                    cout << "Going through door!" << endl;
+                    if (currentRoom == roomA){
+                        player.placeAt(xB,yB+1);
+                        return roomB;
+                    } else {
+                        player.placeAt(xA,yA+1);
+                        return roomA;
+                    }
+                } else if (dir == 'd' && (this->getX(currentRoom) == player.getX()+1 && this->getY(currentRoom) == player.getY())){
+                    cout << "Going through door!" << endl;
+                    if (currentRoom == roomA){
+                        player.placeAt(xB+1,yB);
+                        return roomB;
+                    } else {
+                        player.placeAt(xA+1,yA);
+                        return roomA;
+                    }
+
+                }
+            
+        }
+        return currentRoom;
+    }
+
+    void Door::setLock(KeyLock* lock){
+        this->lock = lock;
+    }
+
+    KeyLock* Door::getLock() const{
+        return lock;
+    }

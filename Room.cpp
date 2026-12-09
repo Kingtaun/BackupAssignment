@@ -66,7 +66,7 @@ using namespace std;
     }
 
     bool Room::canMove(int x, int y){
-        return map[y][x] != '#';
+        return map[y][x] != '#' && map[y][x] != '+';
     }
 
     void Room::placeItem(Item* item, int x, int y){
@@ -85,4 +85,13 @@ using namespace std;
 
     char Room::tileAt(int x, int y){
         return map[y][x];
+    }
+
+    void Room::setDoor(Door* door){
+        this->door = door;
+        map[door->getY(this)][door->getX(this)] = '+';
+    }
+
+    Door* Room::getDoor() const{
+        return door;
     }

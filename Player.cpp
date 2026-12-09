@@ -12,40 +12,26 @@ Player::~Player(){
 }
 
 bool Player::move(char direction, Room * room){
-    if (direction == 'w'){
-        if (room->canMove(x,y-1)){
-            y--;
-            if (room->tileAt(x,y) != ' ' && room->tileAt(x,y) != '#'){
-                pickupItem(room,x,y);
-            }
-            return true;
-        }
-    } else if (direction == 'a'){
-        if (room->canMove(x-1,y)){
-            x--;
-            if (room->tileAt(x,y) != ' ' && room->tileAt(x,y) != '#'){
-                pickupItem(room,x,y);
-            }
-            return true;
-        }
-    } else if (direction == 'd'){
-        if (room->canMove(x+1,y)){
-            x++;
-            if (room->tileAt(x,y) != ' ' && room->tileAt(x,y) != '#'){
-                pickupItem(room,x,y);
-            }
-            return true;
-        }
-    } else if (direction == 's'){
-        if (room->canMove(x,y+1)){
-            y++;
-            if (room->tileAt(x,y) != ' ' && room->tileAt(x,y) != '#'){
-                pickupItem(room,x,y);
-            }
-            return true;
-        }
+    if (direction == 'w' && room->canMove(x,y-1)){
+        y--;
+
+    } else if (direction == 'a' && room->canMove(x-1,y)){
+        x--;
+
+    } else if (direction == 'd' && room->canMove(x+1,y)){
+        x++;
+
+    } else if (direction == 's' && room->canMove(x,y+1)){
+        y++;
+
+    } else {
+        return false;
     }
-    return false;
+
+    if (room->tileAt(x,y) != ' ' && room->tileAt(x,y) != '#'){
+        pickupItem(room,x,y);
+    }
+    return true;
 }
 
 int Player::getX(){
@@ -66,4 +52,17 @@ void Player::pickupItem(Room* r, int x, int y){
 
 void Player::printInventory(){
     inventory.printInventory();
+}
+
+void Player::placeAt(int x, int y){
+    this->x = x;
+    this->y = y;
+}
+
+bool Player::hasItem(char id){
+    return inventory.containsItem(id);
+}
+
+Item Player::getItem(char id){
+
 }
