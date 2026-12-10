@@ -38,10 +38,7 @@ int main(){
             if (player->move(input, currentRoom) == false){
                 if (currentRoom->getDoor() != nullptr){
                     Room* startingRoom = currentRoom;
-                    cout << "Gallery: " << &Gallery << endl;
-                    cout << "Lobby: " << &lobby << endl;
                     currentRoom = currentRoom->getDoor()->goThrough(*player, currentRoom, input);
-                    cout << "currentRoom: " << currentRoom << endl;
 
                     if (startingRoom == currentRoom){
                         cout << "Can't go that way!" << endl;

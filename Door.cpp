@@ -133,12 +133,10 @@ int Door::getY(const Room* room){
                         cout << "The door is unlocked!" << endl;
                         if (currentRoom == roomA){
                             player.placeAt(xB+1,yB);
-                            cout << "returning roomB" << endl;
                             return roomB;
 
                         } else {
                             player.placeAt(xA+1,yA);
-                            cout << "returning roomA" << endl;
                             return roomA;
                         }
                     } else {

@@ -3,8 +3,8 @@
 #include "Inventory.h"
 
 Player::Player(){
-    this->x = 3;
-    this->y = 3;
+    this->x = 2;
+    this->y = 2;
 }
 
 Player::~Player(){
