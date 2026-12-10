@@ -16,10 +16,13 @@ int main(){
     Room Gallery(7,5,player);
 
     Door door(&lobby, 8, 2, &Gallery, 0, 2);
+    door.setLock(new KeyLock('k'));
 
     Room * currentRoom = &lobby;
 
     currentRoom->draw();
+
+    currentRoom->placeItem(new Item('k', "key"),4,3);
 
     bool isRunning = true;
 
@@ -35,12 +38,19 @@ int main(){
             if (player->move(input, currentRoom) == false){
                 if (currentRoom->getDoor() != nullptr){
                     Room* startingRoom = currentRoom;
+                    cout << "Gallery: " << &Gallery << endl;
+                    cout << "Lobby: " << &lobby << endl;
                     currentRoom = currentRoom->getDoor()->goThrough(*player, currentRoom, input);
+                    cout << "currentRoom: " << currentRoom << endl;
+
                     if (startingRoom == currentRoom){
-                        cout << "You can't go that way!" << endl;
-                    }
+                        cout << "Can't go that way!" << endl;
+                    }  
+                } else {
+                    cout << "No door found" << endl;
                 }
             }
+             
             currentRoom->draw();
             player->printInventory();
         }

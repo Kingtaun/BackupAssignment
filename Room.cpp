@@ -26,9 +26,9 @@ using namespace std;
         }
 
         // Random walls
-        for (int i = 0; i < (x+y)/2; i++){
-            map[rand() % y][rand() % x] = '#';
-        }
+        // for (int i = 0; i < (x+y)/2; i++){
+        //     map[rand() % y][rand() % x] = '#';
+        // }
 
         // Random coins
         for (int i = 0; i < (x+y)/2; i++){
